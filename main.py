@@ -1,6 +1,7 @@
 import cv2
 import numpy as np
 from PIL import Image
+import os
 
 #import image
 image = cv2.imread("test_document.jpg")
@@ -151,6 +152,17 @@ scanned_image = cv2.warpPerspective(
     matrix,
     (output_width, output_height)
 )
+
+#Convert OpenCV image from BGR to RGB
+rgb_image = cv2.cvtColor(scanned_image, cv2.COLOR_BGR2RGB)
+
+#Convert NumPy array to Pillow image
+pdf_image = Image.fromarray(rgb_image)
+
+#Save as PDF
+pdf_image.save("scanned_document.pdf", "PDF", resolution=300.0)
+
+os.startfile("scanned_document.pdf")
 
 #Display corrected image 
 cv2.imshow("Scanned Document", scanned_image)
